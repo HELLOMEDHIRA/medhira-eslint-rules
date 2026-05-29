@@ -1,6 +1,6 @@
 {
   "name": "medhira-eslint-rules",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "ESLint Plugin with custom rules for JavaScript and TypeScript - Powered by MEDHIRA",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
