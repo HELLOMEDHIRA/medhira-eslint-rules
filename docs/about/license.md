@@ -4,7 +4,7 @@ MEDHIRA ESLint Rules is licensed under the Apache 2.0 License.
 
 ## Apache 2.0 License
 
-Copyright (c) 2024 MEDHIRA
+Copyright (c) 2024–2026 MEDHIRA
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ limitations under the License.
 
 ## MEDHIRA
 
-**MEDHIRA** - Engineering Intelligence Across Everything
+**MEDHIRA** — Engineering Intelligence Across Everything
 
 - Website: [https://medhira.readthedocs.io/en/latest/](https://medhira.readthedocs.io/en/latest/)
 - GitHub: [https://github.com/HELLOMEDHIRA](https://github.com/HELLOMEDHIRA)

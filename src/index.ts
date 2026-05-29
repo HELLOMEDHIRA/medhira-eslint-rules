@@ -1,5 +1,22 @@
-import { noCommentedJsx } from "./functions";
+import { noCommentedJsx } from './functions';
 
-export const rules = {
-    "no-commented-jsx":noCommentedJsx
-}
+const plugin = {
+  rules: {
+    'no-commented-jsx': noCommentedJsx,
+  },
+  configs: {
+    recommended: {
+      rules: {
+        'no-commented-jsx': 'error',
+      },
+    },
+    'flat/recommended': {
+      name: 'medhira-eslint-rules/flat/recommended',
+      rules: {
+        'medhira-eslint-rules/no-commented-jsx': 'error',
+      },
+    },
+  },
+};
+
+export = plugin;

@@ -14,34 +14,48 @@ title: MEDHIRA ESLint Rules
 
 `medhira-eslint-rules` is a custom ESLint plugin that provides rules to enforce best practices and avoid common pitfalls in JavaScript and TypeScript codebases.
 
-!!! note
-    This package requires **ESLint 8+** and **@typescript-eslint**.
+!!! note "Requirements"
+    This package requires **Node.js 18+**, **ESLint 8.40+**, and **`@typescript-eslint/parser`** for JSX/TypeScript files.
 
 ## Why MEDHIRA?
 
 In modern development, code quality is paramount. **MEDHIRA ESLint Rules** provides:
 
-- **Custom ESLint Rules** - Tailored for best practices
-- **TypeScript Support** - Full TS/ESLint integration
-- **JSX-Aware** - Special rules for React/JSX codebases
-- **Framework Agnostic** - Works with React, Vue, Angular, Node.js
+- **Custom ESLint Rules** — tailored for best practices
+- **TypeScript Support** — full TS/ESLint integration
+- **JSX-Aware** — specialized rules for React/JSX codebases
+- **Framework Agnostic** — works with React, Vue, Angular, Node.js
 
 ## Key Features
 
-- :material-shield-check: **Custom Rules** - Enforce best practices
-- :material-language-typescript: **TypeScript Ready** - Full TS support
-- :material-react: **JSX Support** - Specialized JSX rules
-- :material-cog: **Configurable** - Flexible options
+- :material-shield-check: **Custom Rules** — enforce best practices
+- :material-language-typescript: **TypeScript Ready** — full TS support
+- :material-react: **JSX Support** — specialized JSX rules
+- :material-cog: **Configurable** — flexible options
 
 ## Quick Example
 
 ```js
-{
-  "plugins": ["medhira-eslint-rules"],
-  "rules": {
-    "medhira-eslint-rules/no-commented-jsx": "error"
-  }
-}
+import medhira from 'medhira-eslint-rules';
+
+export default [
+  {
+    plugins: { 'medhira-eslint-rules': medhira },
+    rules: {
+      'medhira-eslint-rules/no-commented-jsx': 'error',
+    },
+  },
+];
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Install plugin] --> B[Configure ESLint]
+    B --> C[Enable rules]
+    C --> D[Run eslint]
+    D --> E[Fix reported issues]
 ```
 
 ## Sponsor & Support
@@ -52,4 +66,4 @@ Or, if you're looking for private support or help in customizing the experience,
 
 ---
 
-**MEDHIRA** - Engineering Intelligence Across Everything
+**MEDHIRA** — Engineering Intelligence Across Everything

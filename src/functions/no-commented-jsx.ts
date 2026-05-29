@@ -1,64 +1,103 @@
 import { TSESTree } from '@typescript-eslint/utils';
 import type { RuleModule, RuleContext } from '@typescript-eslint/utils/ts-eslint';
 
-// Define the type for the rule options
 type Options = [
   {
     ignorePattern?: string;
-  }
+  },
 ];
 
-const noCommentedJsx: RuleModule<string, Options> = {
+/** Matches JSX opening, self-closing, and closing tags inside comments. */
+const JSX_TAG_PATTERN =
+  /<(?:[\w.-]+:)?[\w.-]+(?:\s[^>]*)?(?:\/>|>)|<\/[\w.-]+>|<\/>/;
+
+function getSourceCode(context: RuleContext<string, Options>) {
+  if ('sourceCode' in context && context.sourceCode) {
+    return context.sourceCode;
+  }
+
+  return (
+    context as RuleContext<string, Options> & {
+      getSourceCode(): RuleContext<string, Options>['sourceCode'];
+    }
+  ).getSourceCode();
+}
+
+function parseIgnorePattern(
+  context: RuleContext<string, Options>,
+  pattern: string,
+): RegExp | null {
+  try {
+    return new RegExp(pattern);
+  } catch {
+    context.report({
+      loc: { line: 1, column: 0 },
+      messageId: 'invalidIgnorePattern',
+      data: { pattern },
+    });
+    return null;
+  }
+}
+
+const noCommentedJsx: RuleModule<
+  'commentedJsx' | 'invalidIgnorePattern',
+  Options
+> = {
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "Disallow commented-out JSX elements, with optional ignore pattern.",
+      description:
+        'Disallow commented-out JSX elements inside JSX block comments, with optional ignore pattern.',
+      url: 'https://medhira-eslint-rules.readthedocs.io/en/latest/rules/no-commented-jsx/',
     },
     schema: [
       {
-        type: "object",
+        type: 'object',
         properties: {
           ignorePattern: {
-            type: "string",
+            type: 'string',
           },
         },
         additionalProperties: false,
       },
     ],
     messages: {
-      commentedJsx: "Avoid commenting out JSX elements. Remove or handle them properly.",
+      commentedJsx:
+        'Avoid commenting out JSX elements. Remove or handle them properly.',
+      invalidIgnorePattern:
+        'The "ignorePattern" option "{{pattern}}" is not a valid regular expression.',
     },
   },
-  // Add defaultOptions
-  defaultOptions: [{}], // Default options (empty object in this case)
-  create(context: RuleContext<string, Options>) {
-    // Access the options with proper typing
+  defaultOptions: [{}],
+  create(context) {
     const options = context.options[0] || {};
-    const ignorePattern = options.ignorePattern ? new RegExp(options.ignorePattern) : null;
+    const ignorePattern = options.ignorePattern
+      ? parseIgnorePattern(context, options.ignorePattern)
+      : null;
+
+    if (options.ignorePattern && ignorePattern === null) {
+      return {};
+    }
 
     return {
       JSXEmptyExpression(node: TSESTree.JSXEmptyExpression) {
-        const sourceCode = context.sourceCode;
+        const sourceCode = getSourceCode(context);
         const comments = sourceCode.getCommentsInside(node);
 
-        comments.forEach((comment) => {
+        for (const comment of comments) {
           const commentText = comment.value.trim();
 
-          // Check if the comment matches the ignore pattern
-          if (ignorePattern && ignorePattern.test(commentText)) {
-            return; // Skip reporting if the comment matches the pattern
+          if (ignorePattern?.test(commentText)) {
+            continue;
           }
 
-          // Match potential JSX tags inside the comment
-          const hasJsxTag = /<\w+[\s\S]*?>[\s\S]*?<\/\w+>|<\w+[\s\S]*?\/>/.test(commentText);
-
-          if (hasJsxTag) {
+          if (JSX_TAG_PATTERN.test(commentText)) {
             context.report({
               node,
-              messageId: "commentedJsx",
+              messageId: 'commentedJsx',
             });
           }
-        });
+        }
       },
     };
   },

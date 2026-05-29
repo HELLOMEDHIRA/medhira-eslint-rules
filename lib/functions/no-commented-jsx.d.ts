@@ -4,5 +4,5 @@ type Options = [
         ignorePattern?: string;
     }
 ];
-declare const noCommentedJsx: RuleModule<string, Options>;
+declare const noCommentedJsx: RuleModule<'commentedJsx' | 'invalidIgnorePattern', Options>;
 export default noCommentedJsx;

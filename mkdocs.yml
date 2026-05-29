@@ -6,7 +6,7 @@ site_author: MEDHIRA Team
 repo_url: https://github.com/HELLOMEDHIRA/medhira-eslint-rules
 repo_name: HELLOMEDHIRA/medhira-eslint-rules
 
-copyright: "Copyright &copy; 2024 MEDHIRA - Engineering Intelligence Across Everything"
+copyright: "Copyright &copy; 2024–2026 MEDHIRA - Engineering Intelligence Across Everything"
 
 theme:
   name: material
@@ -46,13 +46,20 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.snippets
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
   - Home: index.md
   - Getting Started:
+      - Requirements: getting-started/requirements.md
       - Installation: getting-started/installation.md
       - Quick Start: getting-started/quick-start.md
+  - Architecture:
+      - Overview: architecture/overview.md
   - Rules:
       - no-commented-jsx: rules/no-commented-jsx.md
   - About:

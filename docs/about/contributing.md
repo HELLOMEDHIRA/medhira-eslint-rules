@@ -11,24 +11,17 @@ Contributions are welcome! Please follow these guidelines.
 ## Development Setup
 
 ```bash
-# Install dependencies
 npm install
-
-# Run tests
 npm test
-
-# Run build
 npm run build
-
-# Run lint
 npm run lint
 ```
 
 ## Pull Request Guidelines
 
 - Follow the existing code style
-- Add tests for new rules
-- Update documentation for any changes
+- Add RuleTester tests for new or changed rules
+- Update documentation for any user-facing changes
 - Keep PRs focused and atomic
 - Use conventional commit messages
 
@@ -43,22 +36,22 @@ npm run lint
 
 ### Types
 
-- `feat`: New rule or feature
-- `fix`: Bug fix
-- `docs`: Documentation
-- `style`: Code style
-- `refactor`: Code refactoring
-- `test`: Tests
-- `chore`: Maintenance
+| Type | Use for |
+|------|---------|
+| `feat` | New rule or feature |
+| `fix` | Bug fix |
+| `docs` | Documentation |
+| `style` | Code style |
+| `refactor` | Code refactoring |
+| `test` | Tests |
+| `chore` | Maintenance |
 
 ## Creating New Rules
 
-To add a new rule:
-
-1. Create rule file in `src/functions/`
-2. Export rule in `src/index.ts`
-3. Add tests in `src/__tests__/`
-4. Update documentation
+1. Add a rule module in the source rules directory
+2. Register the rule in the plugin entry point
+3. Add RuleTester tests
+4. Add documentation under `docs/rules/`
 
 ## Code of Conduct
 

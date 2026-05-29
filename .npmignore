@@ -1,0 +1,14 @@
+src/
+docs/
+site/
+.github/
+coverage/
+*.tsbuildinfo
+tsconfig.json
+jest.config.js
+eslint.config.js
+requirements.txt
+.readthedocs.yaml
+mkdocs.yml
+.prettierrc
+.prettierignore

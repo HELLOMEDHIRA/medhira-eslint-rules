@@ -1,2 +1,2 @@
-import noCommentedJsx from "./no-commented-jsx";
+import noCommentedJsx from './no-commented-jsx';
 export { noCommentedJsx };
